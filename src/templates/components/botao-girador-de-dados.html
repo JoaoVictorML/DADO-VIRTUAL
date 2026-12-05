@@ -1,0 +1,155 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  header,
+  main,
+  footer {
+    width: 100%;
+    max-width: 750px;
+    background-color: #cbd2d9;
+    border-radius: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  header {
+    min-height: 80px;
+  }
+
+  main {
+    flex: 1;
+    min-height: 380px;
+    max-height: 600px;
+  }
+
+  footer {
+    min-height: 80px;
+  }
+
+  /* Dado e botão */
+  .dado-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  #dado {
+    width: 140px;
+    height: 140px;
+  }
+
+  /* só a face sorteada fica visível */
+  .face-item[hidden] {
+    display: none;
+  }
+
+  .girando {
+    animation: girarDado 0.45s ease-in-out;
+  }
+
+  @keyframes girarDado {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.15); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  #botn {
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+
+  #botn:hover {
+    background-color: #1d4ed8;
+  }
+
+  #botn:active {
+    transform: scale(0.96);
+  }
+
+  #botn:disabled {
+    background-color: #93c5fd;
+    cursor: not-allowed;
+  }
+</style>
+
+<main>
+  <div class="dado-container">
+    <!-- inclui face0 (o "?") até face6; só uma fica visível por vez -->
+    <div id="dado" aria-live="polite">
+      {% for n in range(0, 7) %}
+        <div class="face-item" data-face="{{ n }}" {% if n != 0 %}hidden{% endif %}>
+          {% include 'components/face' ~ n ~ '.html' %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <button id="botn" type="button">Girar Dado</button>
+  </div>
+</main>
+
+<footer>
+  <p>Clique no botão acima para sortear um número</p>
+</footer>
+
+<script>
+  const botn = document.getElementById("botn");
+  const dado = document.getElementById("dado");
+  const faces = dado.querySelectorAll(".face-item");
+
+  const DURACAO_GIRO_MS = 450;  // igual à duração da animação no CSS
+  const TROCA_FACE_MS = 220;    // momento do giro em que a face troca
+
+  function mostrarFace(n) {
+    faces.forEach((f) => {
+      f.hidden = Number(f.dataset.face) !== n;
+    });
+  }
+
+  function girarDado() {
+    botn.disabled = true;
+
+    // reinicia a animação de giro
+    dado.classList.remove("girando");
+    void dado.offsetWidth;
+    dado.classList.add("girando");
+
+    // sorteia 1 entre 6 e troca o template no meio do giro
+    const num = Math.floor(Math.random() * 6) + 1;
+    setTimeout(() => mostrarFace(num), TROCA_FACE_MS);
+
+    // libera o botão quando o giro termina
+    setTimeout(() => {
+      dado.classList.remove("girando");
+      botn.disabled = false;
+    }, DURACAO_GIRO_MS);
+  }
+
+  botn.addEventListener("click", girarDado);
+</script>

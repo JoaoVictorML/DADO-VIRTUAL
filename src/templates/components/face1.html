@@ -1,0 +1,25 @@
+<div class="face-1">
+  <span class="ponto-1"></span>
+</div>
+
+<style>
+  .face-1 {
+    width: 100px;
+    height: 100px;
+    background: #ffffff;
+    border: 2px solid #222;
+    border-radius: 14px;
+    padding: 14px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    place-items: center;
+  }
+  .face-1 .ponto-1 {
+    grid-area: 2 / 2;
+    width: 20px;
+    height: 20px;
+    background: #d9381e;
+    border-radius: 50%;
+  }
+</style>

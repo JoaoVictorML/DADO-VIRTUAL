@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #1e293b;
+}
+
+/* Estrutura principal dos 3 blocos */
+body > header,
+body > main,
+body > footer {
+  width: 100%;
+  max-width: 680px;
+  background-color: #cbd2d9;
+  border-radius: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column; /* Garante que tudo fique empilhado, nunca lado a lado */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+body > header {
+  min-height: 80px;
+  flex-direction: row; /* Mantém o ícone do dado e o título lado a lado no topo */
+  gap: 12px;
+}
+
+body > main {
+  flex: 1;
+  min-height: 360px;
+  max-height: 520px;
+}
+
+body > footer {
+  min-height: 70px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Caso haja tags internas extras dentro do main, reseta a caixa delas */
+main header,
+main main,
+main footer {
+  background: transparent;
+  padding: 0;
+  min-height: auto;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Área do Dado e Botão */
+.dado-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+#face {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.girando {
+  animation: girarDado 0.45s ease-in-out;
+}
+
+@keyframes girarDado {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+#botn {
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#botn:hover {
+  background-color: #1d4ed8;
+}
+
+#botn:active {
+  transform: scale(0.96);
+}
+
+#botn:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
